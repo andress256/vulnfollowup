@@ -4,6 +4,7 @@ import es.dam.vulnfollowup.model.Asset;
 import es.dam.vulnfollowup.repository.AssetRepository;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,8 +14,8 @@ import java.util.List;
 @RequestMapping("/api/assets")
 public class AssetController {
 
-    public record AssetRequest(@NotBlank String name, @NotBlank String type,
-                               @NotBlank String owner, @NotBlank String environment) {
+    public record AssetRequest(@NotBlank @Size(max = 120) String name, @NotBlank @Size(max = 50) String type,
+                               @NotBlank @Size(max = 80) String owner, @NotBlank @Size(max = 30) String environment) {
     }
 
     private final AssetRepository assets;
