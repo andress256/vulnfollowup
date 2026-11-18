@@ -1,0 +1,18 @@
+# Build
+target/
+build/
+node_modules/
+dist/
+*.class
+# IDE
+.idea/
+*.iml
+.vscode/
+# Local data / secrets
+*.db
+*.mv.db
+*.trace.db
+.env
+application-local.properties
+# OS
+Thumbs.db
