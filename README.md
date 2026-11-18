@@ -8,6 +8,7 @@ It is a **defensive management tool**: it never scans networks or exploits anyth
 ## Authors
 
 - Andres Fernandez
+- Alvaro Esteban
 
 ## Architecture
 
