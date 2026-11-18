@@ -1,0 +1,6 @@
+[
+  { "name": "Payments API", "type": "API", "owner": "analyst", "environment": "PRODUCTION", "active": true },
+  { "name": "Application Server", "type": "SERVER", "owner": "analyst", "environment": "PRODUCTION", "active": true },
+  { "name": "Core Database", "type": "DATABASE", "owner": "admin", "environment": "PRODUCTION", "active": true },
+  { "name": "Customer Portal", "type": "WEB_APP", "owner": "analyst", "environment": "STAGING", "active": true }
+]
