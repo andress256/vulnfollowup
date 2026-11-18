@@ -28,7 +28,7 @@ Android app (android-app)        ──HTTP/JSON──►            (Spring Boo
 
 ## Requirements
 
-- JDK 17 or newer
+- JDK 25 (Temurin recommended)
 - Node.js 20+ (for the client)
 
 Maven is not needed: the project ships the Maven wrapper.
