@@ -22,7 +22,7 @@ Android app (android-app)        ──HTTP/JSON──►            (Spring Boo
 | `backend/` | Spring Boot REST API, security, persistence | in progress |
 | `desktop-client/` | Angular SPA for ADMIN and ANALYST | skeleton |
 | `android-app/` | Android client | not started |
-| `database/` | SQL schema | in progress |
+| `database/` | SQL schema and [ER diagram](docs/er-diagram.png) | in progress |
 | `data/` | Initial JSON files (assets, vulnerabilities) | in progress |
 | `docs/` | API, glossary, business and sustainability documents | in progress |
 
