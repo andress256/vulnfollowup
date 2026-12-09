@@ -1,14 +1,14 @@
 # Casos de uso y diagramas de flujo
 
-Catálogo de los casos de uso implementados en el hito 60-70 %. Todas las validaciones se hacen en el servidor.
+Estos son los casos de uso que ya funcionan en este hito. Todas las validaciones las hace el servidor.
 
 ## CU1. Autenticación
 
-- **Actor:** ADMIN, ANALYST, VIEWER.
-- **Precondición:** el usuario existe (creado en el primer arranque por `DataInitializer`).
-- **Flujo principal:** envía usuario y contraseña a `POST /api/auth/login`; el servidor compara con el hash BCrypt y devuelve un token opaco y el rol; el cliente lo envía como `Authorization: Bearer`.
-- **Flujos alternativos:** credenciales incorrectas → 401; petición sin token a cualquier ruta protegida → 401; token caducado (8 h) → 401.
-- **Postcondición:** el servidor conoce el rol del token y lo comprueba en cada petición.
+- Actor: ADMIN, ANALYST, VIEWER.
+- Precondición: el usuario existe (creado en el primer arranque por `DataInitializer`).
+- Flujo principal: envía usuario y contraseña a `POST /api/auth/login`; el servidor compara con el hash BCrypt y devuelve un token opaco y el rol; el cliente lo envía como `Authorization: Bearer`.
+- Flujos alternativos: credenciales incorrectas → 401; petición sin token a cualquier ruta protegida → 401; token caducado (8 h) → 401.
+- Postcondición: el servidor conoce el rol del token y lo comprueba en cada petición.
 
 ```mermaid
 flowchart TD
@@ -22,11 +22,11 @@ flowchart TD
 
 ## CU2. Gestión de activos
 
-- **Actor:** ANALYST (alta) y todos los roles (consulta).
-- **Precondición:** sesión iniciada.
-- **Flujo principal:** el ANALYST envía nombre, tipo, responsable y entorno a `POST /api/assets`; se valida y se guarda; `GET /api/assets` lista los activos.
-- **Alternativos:** VIEWER intenta crear → 403; datos vacíos o demasiado largos → 400.
-- **Postcondición:** el activo queda disponible para asociarlo a vulnerabilidades.
+- Actor: ANALYST (alta) y todos los roles (consulta).
+- Precondición: sesión iniciada.
+- Flujo principal: el ANALYST envía nombre, tipo, responsable y entorno a `POST /api/assets`; se valida y se guarda; `GET /api/assets` lista los activos.
+- Alternativos: VIEWER intenta crear → 403; datos vacíos o demasiado largos → 400.
+- Postcondición: el activo queda disponible para asociarlo a vulnerabilidades.
 
 ```mermaid
 flowchart TD
@@ -42,11 +42,11 @@ flowchart TD
 
 ## CU3. Ciclo de vida de una vulnerabilidad
 
-- **Actor:** ANALYST (escritura), VIEWER (lectura).
-- **Precondición:** existe al menos un activo.
-- **Flujo principal:** `POST /api/vulnerabilities` con identificador, título, activos, versión CVSS, vector, puntuación y severidad; el servidor valida la coherencia CVSS y la guarda como OPEN. `PATCH /api/vulnerabilities/{id}/status` cambia el estado (OPEN, PENDING_REMEDIATION, RESOLVED, CLOSED). `GET /api/vulnerabilities` filtra por severidad, estado, activo, responsable y rango de puntuación.
-- **Alternativos:** versión 4.0 con vector `CVSS:3.1/...` → 400; severidad que no corresponde a la puntuación → 400; identificador repetido → 409; activo inexistente → 400; dos usuarios modifican a la vez el mismo registro → el segundo recibe 409.
-- **Postcondición:** el registro conserva versión, vector, puntuación y severidad coherentes.
+- Actor: ANALYST (escritura), VIEWER (lectura).
+- Precondición: existe al menos un activo.
+- Flujo principal: `POST /api/vulnerabilities` con identificador, título, activos, versión CVSS, vector, puntuación y severidad; el servidor valida la coherencia CVSS y la guarda como OPEN. `PATCH /api/vulnerabilities/{id}/status` cambia el estado (OPEN, PENDING_REMEDIATION, RESOLVED, CLOSED). `GET /api/vulnerabilities` filtra por severidad, estado, activo, responsable y rango de puntuación.
+- Alternativos: versión 4.0 con vector `CVSS:3.1/...` → 400; severidad que no corresponde a la puntuación → 400; identificador repetido → 409; activo inexistente → 400; dos usuarios modifican a la vez el mismo registro → el segundo recibe 409.
+- Postcondición: el registro conserva versión, vector, puntuación y severidad coherentes.
 
 ```mermaid
 flowchart TD
@@ -81,11 +81,11 @@ flowchart TD
 
 ## CU4. Importación masiva JSON
 
-- **Actor:** ADMIN.
-- **Precondición:** los activos citados en el fichero existen.
-- **Flujo principal:** `POST /api/import/vulnerabilities` con el array JSON (≥ 20 registros); el servidor responde 202 con un `jobId` y trabaja en segundo plano (`ExecutorService`). Se validan **todos** los registros y se acumulan los errores; si no hay ninguno se guardan en una única transacción. `GET /api/import/{jobId}` devuelve el estado y el informe.
-- **Alternativos:** algún registro erróneo (severidad incoherente, vector que no corresponde a la versión, activo desconocido, identificador repetido en el fichero o ya existente) → rollback completo, 0 registros guardados e informe con la posición y el motivo de cada error; ANALYST o VIEWER → 403; fichero vacío → 400; error inesperado → job FAILED y registro en el log.
-- **Postcondición:** o se importan todos los registros o ninguno.
+- Actor: ADMIN.
+- Precondición: los activos citados en el fichero existen.
+- Flujo principal: `POST /api/import/vulnerabilities` con el array JSON (≥ 20 registros); el servidor responde 202 con un `jobId` y trabaja en segundo plano (`ExecutorService`). Se validan todos los registros y se acumulan los errores; si no hay ninguno se guardan en una única transacción. `GET /api/import/{jobId}` devuelve el estado y el informe.
+- Alternativos: algún registro erróneo (severidad incoherente, vector que no corresponde a la versión, activo desconocido, identificador repetido en el fichero o ya existente) → rollback completo, 0 registros guardados e informe con la posición y el motivo de cada error; ANALYST o VIEWER → 403; fichero vacío → 400; error inesperado → job FAILED y registro en el log.
+- Postcondición: o se importan todos los registros o ninguno.
 
 ```mermaid
 flowchart TD

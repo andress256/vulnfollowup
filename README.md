@@ -1,9 +1,9 @@
 # VulnFollowUp
 
 Platform to manage and prioritise vulnerabilities, built for the 2nd-year DAM intermodular project (2026-2027).
-It is a **defensive management tool**: it never scans networks or exploits anything. All data is synthetic or comes from documented public records.
+It is a defensive management tool: it never scans networks or exploits anything. All data is synthetic or comes from documented public records.
 
-> **Status: work in progress (initial milestone).** See the roadmap at the end.
+> Status: work in progress (initial milestone). See the roadmap at the end.
 
 ## Authors
 
