@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth.guard';
+import { adminGuard } from './core/role.guard';
 
 export const routes: Routes = [
   {
@@ -12,8 +13,17 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./vulnerabilities/vulnerability-list').then(m => m.VulnerabilityList),
   },
-  // TODO: vulnerabilities/:id detail page
-  // TODO: dashboard (charts), create/edit forms
+  {
+    path: 'dashboard',
+    canActivate: [authGuard],
+    loadComponent: () => import('./dashboard/dashboard').then(m => m.Dashboard),
+  },
+  {
+    path: 'import',
+    canActivate: [authGuard, adminGuard],
+    loadComponent: () => import('./import/import').then(m => m.ImportPage),
+  },
+  // TODO: vulnerabilities/:id detail page, create/edit forms
   { path: '', pathMatch: 'full', redirectTo: 'vulnerabilities' },
   { path: '**', redirectTo: 'vulnerabilities' },
 ];

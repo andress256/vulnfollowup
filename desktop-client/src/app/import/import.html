@@ -1,0 +1,27 @@
+<h1>Import vulnerabilities</h1>
+<p>Choose a JSON file (see <code>data/vulnerabilities.json</code>). If any record is wrong, nothing is saved and the report lists every error.</p>
+
+<div class="controls">
+  <label for="file">JSON file</label>
+  <input id="file" type="file" accept=".json,application/json" (change)="onFile($event)" />
+  <button type="button" (click)="start()" [disabled]="running()">Import</button>
+</div>
+
+<div class="form-error" role="alert" aria-live="assertive">{{ error() }}</div>
+<div class="visually-hidden" aria-live="polite">@if (running()) { Importing... }</div>
+
+@if (running()) { <p>Importing in the background...</p> }
+
+@if (job(); as j) {
+  @if (j.state === 'FAILED') {
+    <p class="bad">The import failed: {{ j.error }}</p>
+  }
+  @if (j.report; as r) {
+    @if (r.rolledBack) {
+      <p class="bad">Rolled back: nothing was saved. {{ r.errors.length }} error(s) in {{ r.total }} records.</p>
+      <ul>@for (e of r.errors; track e) { <li>{{ e }}</li> }</ul>
+    } @else {
+      <p class="ok">Imported {{ r.imported }} of {{ r.total }} records.</p>
+    }
+  }
+}

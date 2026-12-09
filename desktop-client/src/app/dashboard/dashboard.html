@@ -1,0 +1,29 @@
+<h1>Dashboard</h1>
+<div class="form-error" role="alert" aria-live="assertive">{{ error() }}</div>
+
+@if (summary(); as s) {
+  <p class="total">Total vulnerabilities: <strong>{{ s.total }}</strong></p>
+
+  <div class="panels">
+    <section>
+      <h2>By severity</h2>
+      @for (item of s.bySeverity | keyvalue: noSort; track item.key) {
+        <div class="row">
+          <span class="label">{{ item.key }}</span>
+          <span class="bar"><span class="fill" [class]="'fill sev-' + item.key.toLowerCase()" [style.width]="width(item.value)"></span></span>
+          <span class="count">{{ item.value }}</span>
+        </div>
+      }
+    </section>
+    <section>
+      <h2>By status</h2>
+      @for (item of s.byStatus | keyvalue: noSort; track item.key) {
+        <div class="row">
+          <span class="label">{{ item.key }}</span>
+          <span class="bar"><span class="fill status" [style.width]="width(item.value)"></span></span>
+          <span class="count">{{ item.value }}</span>
+        </div>
+      }
+    </section>
+  </div>
+}

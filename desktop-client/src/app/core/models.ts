@@ -27,3 +27,23 @@ export interface Vulnerability {
   responsible: string;
   assets: Asset[];
 }
+
+export interface Summary {
+  total: number;
+  bySeverity: Record<Severity, number>;
+  byStatus: Record<Status, number>;
+}
+
+export interface ImportReport {
+  total: number;
+  imported: number;
+  rolledBack: boolean;
+  errors: string[];
+}
+
+export interface ImportJob {
+  id: string;
+  state: 'RUNNING' | 'DONE' | 'FAILED';
+  report: ImportReport | null;
+  error: string | null;
+}

@@ -726,6 +726,41 @@
               }
             }
           ]
+        },
+        {
+          "name": "Dashboard summary (VIEWER)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/dashboard/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dashboard",
+                "summary"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"has severity and status counts\", () => { const j = pm.response.json(); pm.expect(j.bySeverity).to.have.property(\"CRITICAL\"); pm.expect(j.byStatus).to.have.property(\"OPEN\"); });"
+                ]
+              }
+            }
+          ]
         }
       ]
     },

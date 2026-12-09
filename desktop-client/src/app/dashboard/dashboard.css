@@ -1,0 +1,14 @@
+.panels { display: flex; gap: 2rem; flex-wrap: wrap; }
+section { flex: 1 1 22rem; }
+.row { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0; }
+.label { width: 12rem; font-size: 0.9rem; }
+.bar { flex: 1; background: #eef0f4; height: 1.1rem; border-radius: 0.3rem; overflow: hidden; }
+.fill { display: block; height: 100%; }
+.count { width: 2.5rem; text-align: right; font-weight: bold; }
+.form-error { color: #b00020; min-height: 1.2em; }
+.sev-none { background: #9e9e9e; }
+.sev-low { background: #5aa05a; }
+.sev-medium { background: #d4b000; }
+.sev-high { background: #e07b1a; }
+.sev-critical { background: #8b0000; }
+.status { background: #1f2a44; }

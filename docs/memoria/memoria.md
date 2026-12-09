@@ -20,9 +20,10 @@ VulnFollowUp es una herramienta defensiva para gestionar y priorizar vulnerabili
 | Concurrencia: tarea en segundo plano, bloqueo, bloqueo optimista, pruebas | Hecho |
 | Scripts SQL, diagrama ER, colección Postman | Hecho |
 | Casos de uso y diagramas de flujo | Hecho |
-| Cliente Angular: login y listado con filtros (conexión inicial) | Esqueleto |
+| Resumen del dashboard (`GET /api/dashboard/summary`) | Hecho |
+| Cliente Angular: login, listado con filtros, cambio de estado (no VIEWER), dashboard con barras y pantalla de importación (solo ADMIN) | Hecho; faltan detalle y formularios |
 | Wireframes de la app móvil | Borrador PNG; falta prototipo Figma |
-| Dashboard, proveedores TIC, comentarios y auditoría, informe con ProcessBuilder | Pendiente (fase final) |
+| Proveedores TIC, comentarios y auditoría, informe con ProcessBuilder | Pendiente (fase final) |
 | App Android | Pendiente |
 
 ## 2. Stack tecnológico, versiones e infraestructura
@@ -37,9 +38,9 @@ VulnFollowUp es una herramienta defensiva para gestionar y priorizar vulnerabili
 | Scripts SQL | `database/schema.sql` y `database/data.sql` (comprobados cargándolos en H2 en modo PostgreSQL: 22 vulnerabilidades, 28 relaciones) |
 | Despliegue local | Nativo, Tomcat embebido, puerto 8080 con HTTPS |
 | Certificado SSL | Autofirmado, generado con `keytool` (PKCS12, RSA 2048, 365 días) mediante `backend/scripts/generate-cert.ps1`; no se sube al repositorio |
-| Cliente web | Angular 22 (TypeScript 6), Node.js 24 |
+| Cliente web | Angular 22 (TypeScript 6), Node.js 24, servidor de desarrollo `ng serve` |
 | Cliente móvil | Android (pendiente) |
-| Pruebas | JUnit 5 y Spring Boot Test (11 pruebas); Postman 2.1 y Newman 6.2.3 |
+| Pruebas | JUnit 5 y Spring Boot Test (12 pruebas); Postman 2.1 y Newman 6.2.3 |
 
 ## 3. Arquitectura y datos
 
@@ -111,7 +112,7 @@ La importación se ejecuta en un `ExecutorService` de 2 hilos. La petición resp
 
 ## 6. Pruebas
 
-- **Automáticas:** `./mvnw test` ejecuta 11 pruebas: validación CVSS (5), importación (3), concurrencia (2) y arranque de contexto (1). Resultado: todas pasan.
+- **Automáticas:** `./mvnw test` ejecuta 12 pruebas: validación CVSS (5), importación (3), concurrencia (2) y arranque de contexto (1). Resultado: todas pasan.
 - **Postman:** `backend/tests/VulnFollowUp.postman_collection.json` y el entorno `VulnFollowUp.local.postman_environment.json`. Cubre el login con los tres roles, alta y filtrado, rechazo 401/403/400 y la importación correcta y errónea. Ejecutada con Newman sobre HTTPS: 22 peticiones y 24 aserciones, 0 fallos.
 
 ## 6.1. UI/UX

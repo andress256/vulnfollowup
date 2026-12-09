@@ -1,6 +1,13 @@
 <header class="topbar">
   <span class="brand">VulnFollowUp</span>
   @if (auth.isLoggedIn()) {
+    <nav>
+      <a routerLink="/vulnerabilities">Vulnerabilities</a>
+      <a routerLink="/dashboard">Dashboard</a>
+      @if (auth.role() === 'ADMIN') {
+        <a routerLink="/import">Import</a>
+      }
+    </nav>
     <span class="user">{{ auth.username() }} ({{ auth.role() }})</span>
     <button type="button" (click)="logout()">Log out</button>
   }

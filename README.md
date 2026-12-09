@@ -69,7 +69,7 @@ cd backend
 .\mvnw.cmd test
 ```
 
-11 automated tests: CVSS validation, JSON import (valid file and file with errors with full rollback) and
+12 automated tests: CVSS validation, JSON import (valid file and file with errors with full rollback) and
 concurrency (lost update prevention, concurrent imports).
 
 ### Postman
@@ -110,10 +110,12 @@ Figma prototype: *link pending (to be added before the final delivery)*.
 - [x] CVSS version / vector / score / severity coherence check, with tests
 - [x] JSON import with transaction and error report (22 records, background job)
 - [x] Combined filters
-- [ ] Dashboard summary, pagination
+- [x] Dashboard summary
+- [ ] Pagination
 - [x] Concurrency: optimistic locking, executor, lock, tests
 - [ ] External process (ProcessBuilder) for reports
 - [ ] ICT providers module (DORA)
-- [ ] Angular client: login, list, detail, dashboard
+- [x] Angular client: login, list with filters, status change, dashboard, ADMIN import page
+- [ ] Angular client: detail page and create/edit forms
 - [ ] Android app
 - [ ] Optional: AI-assisted triage (behind an interface, not part of the base scope)
