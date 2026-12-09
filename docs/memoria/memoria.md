@@ -141,4 +141,4 @@ Pendiente de completar por el equipo con las contribuciones individuales de Andr
 
 ## 9. Declaración de uso de inteligencia artificial
 
-El equipo ha utilizado herramientas de IA generativa (Claude Code y Codex) como apoyo en la generación de borradores de código, pruebas y documentación. El equipo ha revisado, ejecutado y probado el resultado y es responsable de él. El proyecto no incluye funciones de IA en su producto base.
+El equipo ha utilizado una herramienta de IA generativa (Claude, de Anthropic) como apoyo en la generación de borradores de código, pruebas y documentación. El equipo ha revisado, ejecutado y probado el resultado y es responsable de él. El proyecto no incluye funciones de IA en su producto base.
