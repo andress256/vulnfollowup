@@ -3,7 +3,7 @@
 Platform to manage and prioritise vulnerabilities, built for the 2nd-year DAM intermodular project (2026-2027).
 It is a defensive management tool: it never scans networks or exploits anything. All data is synthetic or comes from documented public records.
 
-> Status: work in progress (initial milestone). See the roadmap at the end.
+> Status: work in progress (60-70 % follow-up milestone). See the roadmap at the end.
 
 ## Authors
 
@@ -13,17 +13,17 @@ It is a defensive management tool: it never scans networks or exploits anything.
 ## Architecture
 
 ```
-Angular client (desktop-client)  ──HTTP/JSON──►  VulnFollowUp API (backend)  ──JPA──►  Database
-Android app (android-app)        ──HTTP/JSON──►            (Spring Boot)
+Angular client (desktop-client)  ──HTTPS/JSON──►  VulnFollowUp API (backend)  ──JPA──►  Database
+Android app (android-app)        ──HTTPS/JSON──►            (Spring Boot)
 ```
 
 | Folder | Content | Status |
 |---|---|---|
-| `backend/` | Spring Boot REST API, security, persistence | in progress |
-| `desktop-client/` | Angular SPA for ADMIN and ANALYST | skeleton |
+| `backend/` | Spring Boot REST API, security, persistence, tests, Postman collection | done for this milestone |
+| `desktop-client/` | Angular SPA: login, list, status change, dashboard, ADMIN import | in progress |
 | `android-app/` | Android client | not started |
 | `database/` | SQL schema, initial data and [ER diagram](docs/er-diagram.png) | done for this milestone |
-| `data/` | Initial JSON files (assets, vulnerabilities) | in progress |
+| `data/` | Initial JSON files (assets, 22 vulnerabilities, and an invalid file to demo the rollback) | done for this milestone |
 | `docs/` | API, [use cases](docs/use-cases.md), [project report](docs/memoria/Memoria_VulnFollowUp_hito60-70.pdf), wireframes, business documents | in progress |
 
 ## Requirements
@@ -51,6 +51,21 @@ cd backend
 The API listens on `https://localhost:8080`. The certificate is self-signed, so clients must accept it
 (`curl -k`, or disable SSL verification in Postman). The keystore password and path can be overridden
 with environment variables: see `backend/.env.example`. The certificate is never committed.
+
+## Run the web client
+
+With the backend running, open `https://localhost:8080` once in your browser and accept the self-signed
+certificate. Then, in another terminal:
+
+```powershell
+cd desktop-client
+npm install
+npm start
+```
+
+Open `http://localhost:4200` and log in with one of the test users below. `ADMIN` also sees an *Import* page
+to upload `data/vulnerabilities.json` (22 records) or `data/vulnerabilities-invalid.json` (3 errors, nothing is saved).
+The backend URL is set in `desktop-client/src/environments/environment.ts`.
 
 ## Database
 
