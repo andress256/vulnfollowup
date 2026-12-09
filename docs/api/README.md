@@ -60,3 +60,20 @@ ANALYST or ADMIN. Body: `{ "status": "PENDING_REMEDIATION" }`. Allowed values: `
 ## Pending
 
 `POST /api/vulnerabilities/{id}/assessment`, `GET /api/dashboard/summary`, `/api/providers`, importer endpoint and report endpoint.
+
+## Combined filters
+
+`GET /api/vulnerabilities` accepts, all optional and combinable: `severity`, `status`, `assetId`, `responsible`, `minScore`, `maxScore`.
+
+## JSON import (ADMIN only)
+
+| Method and path | Description |
+|---|---|
+| `POST /api/import/vulnerabilities` | Body: JSON array (see `data/vulnerabilities.json`). Returns `202` and `{ "jobId": "..." }`. Runs in the background. |
+| `GET /api/import/{jobId}` | Job state (`RUNNING`, `DONE`, `FAILED`) and report: `total`, `imported`, `rolledBack`, `errors[]`. |
+
+If any record is invalid nothing is saved (`rolledBack: true`) and `errors` lists the position, identifier and reason of every problem.
+
+## Status codes
+
+`400` invalid data · `401` missing or invalid token · `403` role not allowed · `404` not found · `409` duplicate identifier or concurrent modification.

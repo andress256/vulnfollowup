@@ -1,6 +1,6 @@
 -- VulnFollowUp reference schema (PostgreSQL flavour).
 -- In development Hibernate generates the same structure (spring.jpa.hibernate.ddl-auto=update).
--- TODO(AD): provider, comment/evidence and audit_log tables; seed script.
+-- Pending: provider, comment/evidence and audit_log tables (see docs/er-diagram.png).
 
 CREATE TABLE app_user (
     id            BIGSERIAL PRIMARY KEY,

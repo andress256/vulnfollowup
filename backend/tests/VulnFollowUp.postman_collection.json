@@ -1,0 +1,976 @@
+{
+  "info": {
+    "name": "VulnFollowUp API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run the folders in order. Needs the backend running (HTTPS, self-signed certificate: disable SSL verification in Postman)."
+  },
+  "item": [
+    {
+      "name": "1. Authentication (three roles)",
+      "item": [
+        {
+          "name": "Login admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"{{adminPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"adminToken\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login analyst",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"analyst\",\n  \"password\": \"{{analystPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"analystToken\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login viewer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"viewer\",\n  \"password\": \"{{viewerPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"viewerToken\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login with wrong password -> 401",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"wrong\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Assets",
+      "item": [
+        {
+          "name": "List assets (VIEWER)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assets"
+              ],
+              "query": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create asset (ANALYST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analystToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assets"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asset {{$timestamp}}\",\n  \"type\": \"SERVER\",\n  \"owner\": \"analyst\",\n  \"environment\": \"STAGING\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create asset (VIEWER) -> 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assets"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nope\",\n  \"type\": \"SERVER\",\n  \"owner\": \"viewer\",\n  \"environment\": \"STAGING\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create asset invalid body -> 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analystToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/assets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "assets"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"type\": \"SERVER\",\n  \"owner\": \"x\",\n  \"environment\": \"DEV\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Vulnerabilities",
+      "item": [
+        {
+          "name": "Create vulnerability (ANALYST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analystToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vulnerabilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vulnerabilities"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"VFU-PM-{{$timestamp}}\",\n  \"title\": \"Postman demo vulnerability\",\n  \"description\": \"synthetic\",\n  \"cvssVersion\": \"3.1\",\n  \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\n  \"cvssScore\": 9.8,\n  \"severity\": \"CRITICAL\",\n  \"assetIds\": [\n    1\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"vulnId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Incoherent severity -> 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analystToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vulnerabilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vulnerabilities"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"VFU-PM-BAD-{{$timestamp}}\",\n  \"title\": \"Postman demo vulnerability\",\n  \"description\": \"synthetic\",\n  \"cvssVersion\": \"3.1\",\n  \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\n  \"cvssScore\": 9.8,\n  \"severity\": \"LOW\",\n  \"assetIds\": [\n    1\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create as VIEWER -> 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vulnerabilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vulnerabilities"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"VFU-PM-{{$timestamp}}\",\n  \"title\": \"Postman demo vulnerability\",\n  \"description\": \"synthetic\",\n  \"cvssVersion\": \"3.1\",\n  \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\n  \"cvssScore\": 9.8,\n  \"severity\": \"CRITICAL\",\n  \"assetIds\": [\n    1\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Request without token -> 401",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vulnerabilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vulnerabilities"
+              ],
+              "query": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filter severity+status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vulnerabilities?severity=CRITICAL&status=OPEN",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vulnerabilities"
+              ],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "CRITICAL"
+                },
+                {
+                  "key": "status",
+                  "value": "OPEN"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filter score range",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vulnerabilities?minScore=7&maxScore=9.5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vulnerabilities"
+              ],
+              "query": [
+                {
+                  "key": "minScore",
+                  "value": "7"
+                },
+                {
+                  "key": "maxScore",
+                  "value": "9.5"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filter by asset",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vulnerabilities?assetId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vulnerabilities"
+              ],
+              "query": [
+                {
+                  "key": "assetId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Change status (ANALYST)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analystToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vulnerabilities/{{vulnId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vulnerabilities",
+                "{{vulnId}}",
+                "status"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"PENDING_REMEDIATION\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Change status (VIEWER) -> 403",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{viewerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vulnerabilities/{{vulnId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vulnerabilities",
+                "{{vulnId}}",
+                "status"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RESOLVED\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. JSON import (ADMIN)",
+      "item": [
+        {
+          "name": "Import as ANALYST -> 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analystToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/import/vulnerabilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "import",
+                "vulnerabilities"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[]"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Import file WITH errors (rollback)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/import/vulnerabilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "import",
+                "vulnerabilities"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"identifier\": \"VFU-0001\",\n    \"title\": \"Remote code execution in payment gateway library\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Payments API\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\n    \"cvssScore\": 9.8,\n    \"severity\": \"CRITICAL\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0002\",\n    \"title\": \"Information disclosure in error pages\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N\",\n    \"cvssScore\": 5.3,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"PENDING_REMEDIATION\"\n  },\n  {\n    \"identifier\": \"VFU-0003\",\n    \"title\": \"Privilege escalation in database role mapping\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Core Database\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\",\n    \"cvssScore\": 8.8,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0004\",\n    \"title\": \"Reflected cross-site scripting in search form\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Customer Portal\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N\",\n    \"cvssScore\": 6.1,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0005\",\n    \"title\": \"Weak TLS configuration on internal endpoint\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Payments API\",\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N\",\n    \"cvssScore\": 5.9,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0006\",\n    \"title\": \"SQL injection in transaction search\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Payments API\",\n      \"Core Database\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N\",\n    \"cvssScore\": 9.1,\n    \"severity\": \"CRITICAL\",\n    \"status\": \"PENDING_REMEDIATION\"\n  },\n  {\n    \"identifier\": \"VFU-0007\",\n    \"title\": \"Missing rate limiting on login endpoint\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Customer Portal\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L\",\n    \"cvssScore\": 6.5,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0008\",\n    \"title\": \"Outdated OS package with local privilege escalation\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\",\n    \"cvssScore\": 7.8,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0009\",\n    \"title\": \"Default credentials on admin console\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\n    \"cvssScore\": 9.8,\n    \"severity\": \"CRITICAL\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0010\",\n    \"title\": \"Unencrypted backups of customer data\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Core Database\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N\",\n    \"cvssScore\": 5.5,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"PENDING_REMEDIATION\"\n  },\n  {\n    \"identifier\": \"VFU-0011\",\n    \"title\": \"Server-side request forgery in webhook feature\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Payments API\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:N\",\n    \"cvssScore\": 8.5,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0012\",\n    \"title\": \"Verbose logging of session identifiers\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Application Server\",\n      \"Customer Portal\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N\",\n    \"cvssScore\": 3.3,\n    \"severity\": \"LOW\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0013\",\n    \"title\": \"Insecure direct object reference in statements API\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Payments API\"\n    ],\n    \"cvssVersion\": \"4.0\",\n    \"cvssVector\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N\",\n    \"cvssScore\": 7.1,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0014\",\n    \"title\": \"Missing HTTP security headers\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Customer Portal\"\n    ],\n    \"cvssVersion\": \"4.0\",\n    \"cvssVector\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N\",\n    \"cvssScore\": 6.9,\n    \"severity\": \"LOW\",\n    \"status\": \"PENDING_REMEDIATION\"\n  },\n  {\n    \"identifier\": \"VFU-0015\",\n    \"title\": \"Denial of service through unbounded upload size\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Customer Portal\"\n    ],\n    \"cvssVersion\": \"4.0\",\n    \"cvssVector\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N\",\n    \"cvssScore\": 8.7,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0016\",\n    \"title\": \"Hardcoded API key in client bundle\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Customer Portal\",\n      \"Payments API\"\n    ],\n    \"cvssVersion\": \"4.0\",\n    \"cvssVector\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\n    \"cvssScore\": 8.7,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0017\",\n    \"title\": \"Database port exposed to the corporate network\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Core Database\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\n    \"cvssScore\": 8.8,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0018\",\n    \"title\": \"Expired internal certificate authority\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"4.0\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N\",\n    \"cvssScore\": 3.1,\n    \"severity\": \"LOW\",\n    \"status\": \"PENDING_REMEDIATION\"\n  },\n  {\n    \"identifier\": \"VFU-0019\",\n    \"title\": \"Stored cross-site scripting in comments\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Customer Portal\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N\",\n    \"cvssScore\": 5.4,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0020\",\n    \"title\": \"Deserialization of untrusted data in queue consumer\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Payments API\",\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\n    \"cvssScore\": 9.8,\n    \"severity\": \"CRITICAL\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0021\",\n    \"title\": \"Directory listing enabled on static assets\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Unknown asset\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N\",\n    \"cvssScore\": 5.3,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0022\",\n    \"title\": \"Weak password policy for service accounts\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Core Database\",\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N\",\n    \"cvssScore\": 5.4,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"PENDING_REMEDIATION\"\n  }\n]"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 202\", () => pm.response.to.have.status(202));",
+                  "pm.collectionVariables.set(\"badJob\", pm.response.json().jobId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Report of the failed import",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/import/{{badJob}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "import",
+                "{{badJob}}"
+              ],
+              "query": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"rolled back with 3 errors\", () => { pm.expect(j.report.rolledBack).to.eql(true); pm.expect(j.report.errors.length).to.eql(3); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Import valid file (22 records)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/import/vulnerabilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "import",
+                "vulnerabilities"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"identifier\": \"VFU-0001\",\n    \"title\": \"Remote code execution in payment gateway library\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Payments API\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\n    \"cvssScore\": 9.8,\n    \"severity\": \"CRITICAL\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0002\",\n    \"title\": \"Information disclosure in error pages\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N\",\n    \"cvssScore\": 5.3,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"PENDING_REMEDIATION\"\n  },\n  {\n    \"identifier\": \"VFU-0003\",\n    \"title\": \"Privilege escalation in database role mapping\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Core Database\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\",\n    \"cvssScore\": 8.8,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0004\",\n    \"title\": \"Reflected cross-site scripting in search form\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Customer Portal\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N\",\n    \"cvssScore\": 6.1,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0005\",\n    \"title\": \"Weak TLS configuration on internal endpoint\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Payments API\",\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N\",\n    \"cvssScore\": 5.9,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0006\",\n    \"title\": \"SQL injection in transaction search\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Payments API\",\n      \"Core Database\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N\",\n    \"cvssScore\": 9.1,\n    \"severity\": \"CRITICAL\",\n    \"status\": \"PENDING_REMEDIATION\"\n  },\n  {\n    \"identifier\": \"VFU-0007\",\n    \"title\": \"Missing rate limiting on login endpoint\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Customer Portal\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L\",\n    \"cvssScore\": 6.5,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0008\",\n    \"title\": \"Outdated OS package with local privilege escalation\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\",\n    \"cvssScore\": 7.8,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0009\",\n    \"title\": \"Default credentials on admin console\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\n    \"cvssScore\": 9.8,\n    \"severity\": \"CRITICAL\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0010\",\n    \"title\": \"Unencrypted backups of customer data\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Core Database\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N\",\n    \"cvssScore\": 5.5,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"PENDING_REMEDIATION\"\n  },\n  {\n    \"identifier\": \"VFU-0011\",\n    \"title\": \"Server-side request forgery in webhook feature\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Payments API\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:N\",\n    \"cvssScore\": 8.5,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0012\",\n    \"title\": \"Verbose logging of session identifiers\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Application Server\",\n      \"Customer Portal\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N\",\n    \"cvssScore\": 3.3,\n    \"severity\": \"LOW\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0013\",\n    \"title\": \"Insecure direct object reference in statements API\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Payments API\"\n    ],\n    \"cvssVersion\": \"4.0\",\n    \"cvssVector\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N\",\n    \"cvssScore\": 7.1,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0014\",\n    \"title\": \"Missing HTTP security headers\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Customer Portal\"\n    ],\n    \"cvssVersion\": \"4.0\",\n    \"cvssVector\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N\",\n    \"cvssScore\": 6.9,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"PENDING_REMEDIATION\"\n  },\n  {\n    \"identifier\": \"VFU-0015\",\n    \"title\": \"Denial of service through unbounded upload size\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Customer Portal\"\n    ],\n    \"cvssVersion\": \"4.0\",\n    \"cvssVector\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N\",\n    \"cvssScore\": 8.7,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0016\",\n    \"title\": \"Hardcoded API key in client bundle\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Customer Portal\",\n      \"Payments API\"\n    ],\n    \"cvssVersion\": \"4.0\",\n    \"cvssVector\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N\",\n    \"cvssScore\": 8.7,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0017\",\n    \"title\": \"Database port exposed to the corporate network\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Core Database\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\n    \"cvssScore\": 8.8,\n    \"severity\": \"HIGH\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0018\",\n    \"title\": \"Expired internal certificate authority\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N\",\n    \"cvssScore\": 3.1,\n    \"severity\": \"LOW\",\n    \"status\": \"PENDING_REMEDIATION\"\n  },\n  {\n    \"identifier\": \"VFU-0019\",\n    \"title\": \"Stored cross-site scripting in comments\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Customer Portal\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N\",\n    \"cvssScore\": 5.4,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0020\",\n    \"title\": \"Deserialization of untrusted data in queue consumer\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Payments API\",\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\n    \"cvssScore\": 9.8,\n    \"severity\": \"CRITICAL\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0021\",\n    \"title\": \"Directory listing enabled on static assets\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N\",\n    \"cvssScore\": 5.3,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"OPEN\"\n  },\n  {\n    \"identifier\": \"VFU-0022\",\n    \"title\": \"Weak password policy for service accounts\",\n    \"description\": \"Synthetic record for demonstration purposes only.\",\n    \"assets\": [\n      \"Core Database\",\n      \"Application Server\"\n    ],\n    \"cvssVersion\": \"3.1\",\n    \"cvssVector\": \"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N\",\n    \"cvssScore\": 5.4,\n    \"severity\": \"MEDIUM\",\n    \"status\": \"PENDING_REMEDIATION\"\n  }\n]"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 202\", () => pm.response.to.have.status(202));",
+                  "pm.collectionVariables.set(\"okJob\", pm.response.json().jobId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Report of the valid import",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/import/{{okJob}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "import",
+                "{{okJob}}"
+              ],
+              "query": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"imported (or already imported by a previous run)\", () => pm.expect(pm.response.json().state).to.be.oneOf([\"DONE\",\"RUNNING\"]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "analystToken",
+      "value": ""
+    },
+    {
+      "key": "viewerToken",
+      "value": ""
+    },
+    {
+      "key": "vulnId",
+      "value": ""
+    },
+    {
+      "key": "badJob",
+      "value": ""
+    },
+    {
+      "key": "okJob",
+      "value": ""
+    }
+  ]
+}

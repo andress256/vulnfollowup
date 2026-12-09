@@ -22,9 +22,9 @@ Android app (android-app)        ──HTTP/JSON──►            (Spring Boo
 | `backend/` | Spring Boot REST API, security, persistence | in progress |
 | `desktop-client/` | Angular SPA for ADMIN and ANALYST | skeleton |
 | `android-app/` | Android client | not started |
-| `database/` | SQL schema and [ER diagram](docs/er-diagram.png) | in progress |
+| `database/` | SQL schema, initial data and [ER diagram](docs/er-diagram.png) | done for this milestone |
 | `data/` | Initial JSON files (assets, vulnerabilities) | in progress |
-| `docs/` | API, glossary, business and sustainability documents | in progress |
+| `docs/` | API, [use cases](docs/use-cases.md), [project report](docs/memoria/memoria.pdf), wireframes, business documents | in progress |
 
 ## Requirements
 
@@ -33,15 +33,55 @@ Android app (android-app)        ──HTTP/JSON──►            (Spring Boo
 
 Maven is not needed: the project ships the Maven wrapper.
 
-## Run the backend
+## Run the backend (HTTPS)
+
+1. Generate the local self-signed certificate (once; it needs `keytool`, which ships with the JDK):
 
 ```powershell
 cd backend
+.\scripts\generate-cert.ps1
+```
+
+2. Start the server:
+
+```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-The API listens on `http://localhost:8080`. A local H2 file database is created in `backend/data/` on first start.
-Run the tests with `.\mvnw.cmd test`.
+The API listens on `https://localhost:8080`. The certificate is self-signed, so clients must accept it
+(`curl -k`, or disable SSL verification in Postman). The keystore password and path can be overridden
+with environment variables: see `backend/.env.example`. The certificate is never committed.
+
+## Database
+
+A local H2 file database is created in `backend/data/` on first start (no installation needed).
+Reproducible SQL scripts for PostgreSQL are in `database/`:
+
+- `database/schema.sql`: tables and constraints
+- `database/data.sql`: initial assets and 22 synthetic vulnerabilities
+
+The test users are created by the application at first start (BCrypt hashes), not by the SQL script.
+
+## Run the tests
+
+```powershell
+cd backend
+.\mvnw.cmd test
+```
+
+11 automated tests: CVSS validation, JSON import (valid file and file with errors with full rollback) and
+concurrency (lost update prevention, concurrent imports).
+
+### Postman
+
+Import `backend/tests/VulnFollowUp.postman_collection.json` and `backend/tests/VulnFollowUp.local.postman_environment.json`
+(turn off "SSL certificate verification" in Postman settings), start the backend and run the collection.
+It covers login with the three roles, creating and filtering assets and vulnerabilities, the JSON import
+(valid and invalid file) and the rejection of unauthorised requests and invalid data. From the command line:
+
+```powershell
+npx newman run backend/tests/VulnFollowUp.postman_collection.json -e backend/tests/VulnFollowUp.local.postman_environment.json --insecure
+```
 
 ## Test users
 
@@ -57,15 +97,22 @@ Created on first start (synthetic development accounts; their passwords are defi
 
 See [docs/api/README.md](docs/api/README.md).
 
+## UI/UX Design & Prototypes
+
+Static wireframes of the main mobile screens (login, list with filters, detail) are in [docs/ui](docs/ui).
+Figma prototype: *link pending (to be added before the final delivery)*.
+
 ## Roadmap
 
 - [x] Project structure and Spring Boot backend skeleton
 - [x] Token login with three roles, enforced in the backend
 - [x] Assets and vulnerabilities (create, list, detail, status change)
 - [x] CVSS version / vector / score / severity coherence check, with tests
-- [ ] JSON import with transaction and error report
-- [ ] Combined filters, dashboard summary, pagination
-- [ ] Concurrency test (lost update) and external process for reports
+- [x] JSON import with transaction and error report (22 records, background job)
+- [x] Combined filters
+- [ ] Dashboard summary, pagination
+- [x] Concurrency: optimistic locking, executor, lock, tests
+- [ ] External process (ProcessBuilder) for reports
 - [ ] ICT providers module (DORA)
 - [ ] Angular client: login, list, detail, dashboard
 - [ ] Android app
