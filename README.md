@@ -24,7 +24,7 @@ Android app (android-app)        ──HTTP/JSON──►            (Spring Boo
 | `android-app/` | Android client | not started |
 | `database/` | SQL schema, initial data and [ER diagram](docs/er-diagram.png) | done for this milestone |
 | `data/` | Initial JSON files (assets, vulnerabilities) | in progress |
-| `docs/` | API, [use cases](docs/use-cases.md), [project report](docs/memoria/memoria.pdf), wireframes, business documents | in progress |
+| `docs/` | API, [use cases](docs/use-cases.md), [project report](docs/memoria/Memoria_VulnFollowUp_hito60-70.pdf), wireframes, business documents | in progress |
 
 ## Requirements
 
