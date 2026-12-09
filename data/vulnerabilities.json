@@ -2,8 +2,10 @@
   {
     "identifier": "VFU-0001",
     "title": "Remote code execution in payment gateway library",
-    "description": "Synthetic record. Unauthenticated remote code execution through a deserialization flaw.",
-    "assets": ["Payments API"],
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Payments API"
+    ],
     "cvssVersion": "3.1",
     "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "cvssScore": 9.8,
@@ -13,30 +15,36 @@
   {
     "identifier": "VFU-0002",
     "title": "Information disclosure in error pages",
-    "description": "Synthetic record. Stack traces are exposed to anonymous users.",
-    "assets": ["Application Server"],
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Application Server"
+    ],
     "cvssVersion": "3.1",
     "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
     "cvssScore": 5.3,
     "severity": "MEDIUM",
-    "status": "OPEN"
+    "status": "PENDING_REMEDIATION"
   },
   {
     "identifier": "VFU-0003",
     "title": "Privilege escalation in database role mapping",
-    "description": "Synthetic record. A low privileged account can obtain administrative rights.",
-    "assets": ["Core Database"],
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Core Database"
+    ],
     "cvssVersion": "3.1",
     "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
     "cvssScore": 8.8,
     "severity": "HIGH",
-    "status": "PENDING_REMEDIATION"
+    "status": "OPEN"
   },
   {
     "identifier": "VFU-0004",
-    "title": "Reflected XSS in customer portal search",
-    "description": "Synthetic record. The search parameter is rendered without encoding.",
-    "assets": ["Customer Portal"],
+    "title": "Reflected cross-site scripting in search form",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Customer Portal"
+    ],
     "cvssVersion": "3.1",
     "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
     "cvssScore": 6.1,
@@ -45,13 +53,242 @@
   },
   {
     "identifier": "VFU-0005",
-    "title": "Weak TLS configuration on gateway",
-    "description": "Synthetic record. Legacy protocol versions are still enabled.",
-    "assets": ["Payments API", "Application Server"],
+    "title": "Weak TLS configuration on internal endpoint",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Payments API",
+      "Application Server"
+    ],
     "cvssVersion": "3.1",
     "cvssVector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
     "cvssScore": 5.9,
     "severity": "MEDIUM",
-    "status": "RESOLVED"
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0006",
+    "title": "SQL injection in transaction search",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Payments API",
+      "Core Database"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "cvssScore": 9.1,
+    "severity": "CRITICAL",
+    "status": "PENDING_REMEDIATION"
+  },
+  {
+    "identifier": "VFU-0007",
+    "title": "Missing rate limiting on login endpoint",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Customer Portal"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+    "cvssScore": 6.5,
+    "severity": "MEDIUM",
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0008",
+    "title": "Outdated OS package with local privilege escalation",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Application Server"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "cvssScore": 7.8,
+    "severity": "HIGH",
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0009",
+    "title": "Default credentials on admin console",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Application Server"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvssScore": 9.8,
+    "severity": "CRITICAL",
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0010",
+    "title": "Unencrypted backups of customer data",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Core Database"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+    "cvssScore": 5.5,
+    "severity": "MEDIUM",
+    "status": "PENDING_REMEDIATION"
+  },
+  {
+    "identifier": "VFU-0011",
+    "title": "Server-side request forgery in webhook feature",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Payments API"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:N",
+    "cvssScore": 8.5,
+    "severity": "HIGH",
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0012",
+    "title": "Verbose logging of session identifiers",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Application Server",
+      "Customer Portal"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+    "cvssScore": 3.3,
+    "severity": "LOW",
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0013",
+    "title": "Insecure direct object reference in statements API",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Payments API"
+    ],
+    "cvssVersion": "4.0",
+    "cvssVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N",
+    "cvssScore": 7.1,
+    "severity": "HIGH",
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0014",
+    "title": "Missing HTTP security headers",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Customer Portal"
+    ],
+    "cvssVersion": "4.0",
+    "cvssVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "cvssScore": 6.9,
+    "severity": "MEDIUM",
+    "status": "PENDING_REMEDIATION"
+  },
+  {
+    "identifier": "VFU-0015",
+    "title": "Denial of service through unbounded upload size",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Customer Portal"
+    ],
+    "cvssVersion": "4.0",
+    "cvssVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+    "cvssScore": 8.7,
+    "severity": "HIGH",
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0016",
+    "title": "Hardcoded API key in client bundle",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Customer Portal",
+      "Payments API"
+    ],
+    "cvssVersion": "4.0",
+    "cvssVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "cvssScore": 8.7,
+    "severity": "HIGH",
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0017",
+    "title": "Database port exposed to the corporate network",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Core Database"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvssScore": 8.8,
+    "severity": "HIGH",
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0018",
+    "title": "Expired internal certificate authority",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Application Server"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+    "cvssScore": 3.1,
+    "severity": "LOW",
+    "status": "PENDING_REMEDIATION"
+  },
+  {
+    "identifier": "VFU-0019",
+    "title": "Stored cross-site scripting in comments",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Customer Portal"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+    "cvssScore": 5.4,
+    "severity": "MEDIUM",
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0020",
+    "title": "Deserialization of untrusted data in queue consumer",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Payments API",
+      "Application Server"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cvssScore": 9.8,
+    "severity": "CRITICAL",
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0021",
+    "title": "Directory listing enabled on static assets",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Application Server"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+    "cvssScore": 5.3,
+    "severity": "MEDIUM",
+    "status": "OPEN"
+  },
+  {
+    "identifier": "VFU-0022",
+    "title": "Weak password policy for service accounts",
+    "description": "Synthetic record for demonstration purposes only.",
+    "assets": [
+      "Core Database",
+      "Application Server"
+    ],
+    "cvssVersion": "3.1",
+    "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+    "cvssScore": 5.4,
+    "severity": "MEDIUM",
+    "status": "PENDING_REMEDIATION"
   }
 ]

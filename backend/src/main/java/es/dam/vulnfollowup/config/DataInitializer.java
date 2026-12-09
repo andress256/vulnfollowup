@@ -5,7 +5,10 @@ import es.dam.vulnfollowup.model.Asset;
 import es.dam.vulnfollowup.model.Role;
 import es.dam.vulnfollowup.repository.AppUserRepository;
 import es.dam.vulnfollowup.repository.AssetRepository;
+import tools.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
@@ -19,11 +22,16 @@ public class DataInitializer {
 
     private static final Logger log = LoggerFactory.getLogger(DataInitializer.class);
 
+    record AssetSeed(String name, String type, String owner, String environment, Boolean active) {
+    }
+
     @Bean
     CommandLineRunner seed(AppUserRepository users, AssetRepository assets, PasswordEncoder encoder,
                            @Value("${vulnfollowup.seed.admin-password}") String adminPw,
                            @Value("${vulnfollowup.seed.analyst-password}") String analystPw,
-                           @Value("${vulnfollowup.seed.viewer-password}") String viewerPw) {
+                           @Value("${vulnfollowup.seed.viewer-password}") String viewerPw,
+                           @Value("${vulnfollowup.data.assets-file}") String assetsFile,
+                           ObjectMapper mapper) {
         return args -> {
             if (users.count() == 0) {
                 users.save(new AppUser("admin", encoder.encode(adminPw), Role.ADMIN));
@@ -32,11 +40,17 @@ public class DataInitializer {
                 log.info("Test users created");
             }
             if (assets.count() == 0) {
-                // TODO(AD): read these from data/assets.json (configured path) instead of hardcoding
-                assets.save(new Asset("Payments API", "API", "analyst", "PRODUCTION"));
-                assets.save(new Asset("Application Server", "SERVER", "analyst", "PRODUCTION"));
-                assets.save(new Asset("Core Database", "DATABASE", "admin", "PRODUCTION"));
-                log.info("Test assets created");
+                Path file = Path.of(assetsFile);
+                if (Files.exists(file)) {
+                    for (AssetSeed a : mapper.readValue(file.toFile(), AssetSeed[].class)) {
+                        Asset asset = new Asset(a.name(), a.type(), a.owner(), a.environment());
+                        asset.setActive(a.active() == null || a.active());
+                        assets.save(asset);
+                    }
+                    log.info("Test assets loaded from {}", file);
+                } else {
+                    log.warn("Assets file {} not found, no assets loaded", file);
+                }
             }
         };
     }

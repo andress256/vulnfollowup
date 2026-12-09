@@ -16,3 +16,6 @@ dist/
 application-local.properties
 # OS
 Thumbs.db
+certs/
+*.p12
+*.jks

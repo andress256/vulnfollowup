@@ -47,6 +47,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/error").permitAll() // lets 403/404 reach the client instead of 401
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                        // Bulk import is ADMIN only (checked before the generic rules below)
+                        .requestMatchers("/api/import/**").hasRole("ADMIN")
                         // Roles are checked in the backend, never trusted from the client
                         .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("ADMIN", "ANALYST", "VIEWER")
                         .requestMatchers("/api/**").hasAnyRole("ADMIN", "ANALYST")
