@@ -42,15 +42,23 @@ cd backend
 .\scripts\generate-cert.ps1
 ```
 
-2. Start the server:
+2. Create the local secrets file (first time only). Passwords are not stored in `application.properties`:
+   they come from environment variables or from `backend/.env`, which is ignored by Git.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+3. Start the server:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
 The API listens on `https://localhost:8080`. The certificate is self-signed, so clients must accept it
-(`curl -k`, or disable SSL verification in Postman). The keystore password and path can be overridden
-with environment variables: see `backend/.env.example`. The certificate is never committed.
+(`curl -k`, or disable SSL verification in Postman). If a variable from `.env.example` is missing, the
+server stops at start-up with `Could not resolve placeholder 'VULNFOLLOWUP_...'`. Neither the certificate
+nor `.env` is ever committed.
 
 ## Run the web client
 
@@ -106,7 +114,8 @@ npx newman run backend/tests/VulnFollowUp.postman_collection.json -e backend/tes
 
 ## Test users
 
-Created on first start (synthetic development accounts; their passwords are defined in `backend/src/main/resources/application.properties`):
+Created on first start (synthetic development accounts; their passwords are the `VULNFOLLOWUP_*_PASSWORD`
+values of `backend/.env`, see `backend/.env.example`):
 
 | User | Role | Can do |
 |---|---|---|
