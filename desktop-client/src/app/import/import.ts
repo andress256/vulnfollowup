@@ -1,7 +1,14 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { VulnerabilityService } from '../core/vulnerability.service';
 import { ImportJob } from '../core/models';
+
+/** One line of the error report, split so it can be shown as a table. */
+interface ErrorRow {
+  position: string;
+  identifier: string;
+  reason: string;
+}
 
 @Component({
   selector: 'app-import',
@@ -17,27 +24,47 @@ export class ImportPage {
   protected readonly error = signal('');
   private content = '';
 
+  /** The server sends lines like "#3 (VFU-0003): reason"; split them into columns. */
+  protected readonly errorRows = computed<ErrorRow[]>(() =>
+    (this.job()?.report?.errors ?? []).map(line => {
+      const match = /^#(\d+) \((.*?)\): (.*)$/.exec(line);
+      return match
+        ? { position: match[1], identifier: match[2], reason: match[3] }
+        : { position: '-', identifier: '-', reason: line };
+    })
+  );
+
   protected onFile(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0];
     this.job.set(null);
     this.error.set('');
+    this.content = '';
+    this.fileName.set(file?.name ?? '');
     if (!file) return;
-    this.fileName.set(file.name);
     file.text().then(text => (this.content = text));
   }
 
   protected start(): void {
     if (!this.content) {
-      this.error.set('Choose a JSON file first.');
+      this.error.set('Primero elige un fichero JSON.');
+      return;
+    }
+    try {
+      JSON.parse(this.content);
+    } catch {
+      this.error.set('El fichero no es un JSON válido. Revisa que lo has exportado bien.');
       return;
     }
     this.running.set(true);
+    this.job.set(null);
     this.error.set('');
     this.service.startImport(this.content).subscribe({
       next: res => this.poll(res.jobId),
       error: (err: HttpErrorResponse) => {
         this.running.set(false);
-        this.error.set(err.status === 403 ? 'Only ADMIN can import.' : 'The file could not be sent (is it valid JSON?).');
+        this.error.set(err.status === 403
+          ? 'Solo un administrador puede importar.'
+          : 'No se ha podido enviar el fichero. Comprueba que contiene una lista de vulnerabilidades.');
       },
     });
   }
@@ -55,7 +82,7 @@ export class ImportPage {
       },
       error: () => {
         this.running.set(false);
-        this.error.set('Could not read the import state.');
+        this.error.set('No se ha podido consultar el estado de la importación.');
       },
     });
   }

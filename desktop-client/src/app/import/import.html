@@ -1,27 +1,73 @@
-<h1>Import vulnerabilities</h1>
-<p>Choose a JSON file (see <code>data/vulnerabilities.json</code>). If any record is wrong, nothing is saved and the report lists every error.</p>
-
-<div class="controls">
-  <label for="file">JSON file</label>
-  <input id="file" type="file" accept=".json,application/json" (change)="onFile($event)" />
-  <button type="button" (click)="start()" [disabled]="running()">Import</button>
+<div class="page-header">
+  <h1>Importar vulnerabilidades</h1>
+  <p>Carga muchas vulnerabilidades de una vez desde un fichero JSON (por ejemplo <code>data/vulnerabilities.json</code>).</p>
 </div>
 
-<div class="form-error" role="alert" aria-live="assertive">{{ error() }}</div>
-<div class="visually-hidden" aria-live="polite">@if (running()) { Importing... }</div>
+<div class="card upload">
+  <ol class="steps">
+    <li>Elige el fichero JSON.</li>
+    <li>Pulsa «Importar». El servidor revisa todos los registros antes de guardar.</li>
+    <li>Si alguno tiene un error, <strong>no se guarda ninguno</strong> y verás la lista de errores para corregirlos.</li>
+  </ol>
 
-@if (running()) { <p>Importing in the background...</p> }
+  <div class="controls">
+    <input id="file" class="file-input" type="file" accept=".json,application/json" (change)="onFile($event)" />
+    <label for="file" class="btn btn-secondary file-button">Elegir fichero</label>
+    <span class="file-name" [class.muted]="!fileName()">{{ fileName() || 'Ningún fichero seleccionado' }}</span>
+    <button type="button" class="btn" (click)="start()" [disabled]="running() || !fileName()">
+      {{ running() ? 'Importando...' : 'Importar' }}
+    </button>
+  </div>
+</div>
+
+<div class="alert alert-error" role="alert" aria-live="assertive">{{ error() }}</div>
+<div class="visually-hidden" aria-live="polite">@if (running()) { Importando en segundo plano... }</div>
+
+@if (running()) {
+  <div class="card progress">
+    <span class="spinner" aria-hidden="true"></span>
+    Importando en segundo plano. Puedes esperar aquí: el resultado aparecerá solo.
+  </div>
+}
 
 @if (job(); as j) {
   @if (j.state === 'FAILED') {
-    <p class="bad">The import failed: {{ j.error }}</p>
+    <div class="alert alert-error">La importación no ha podido terminar: {{ j.error }}</div>
   }
   @if (j.report; as r) {
     @if (r.rolledBack) {
-      <p class="bad">Rolled back: nothing was saved. {{ r.errors.length }} error(s) in {{ r.total }} records.</p>
-      <ul>@for (e of r.errors; track e) { <li>{{ e }}</li> }</ul>
+      <section class="card report report-bad" aria-labelledby="report-title">
+        <h2 id="report-title">No se ha guardado nada</h2>
+        <p>
+          Se han encontrado <strong>{{ r.errors.length }} error(es)</strong> en {{ r.total }} registros.
+          Para no dejar datos a medias se ha deshecho toda la importación (rollback).
+          Corrige estas líneas del fichero y vuelve a importarlo.
+        </p>
+        <table>
+          <caption class="visually-hidden">Errores encontrados en el fichero</caption>
+          <thead>
+            <tr>
+              <th scope="col">Posición</th>
+              <th scope="col">Identificador</th>
+              <th scope="col">Motivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (e of errorRows(); track $index) {
+              <tr>
+                <td class="pos">{{ e.position }}</td>
+                <td class="identifier">{{ e.identifier }}</td>
+                <td>{{ e.reason }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
     } @else {
-      <p class="ok">Imported {{ r.imported }} of {{ r.total }} records.</p>
+      <section class="card report report-ok" aria-labelledby="report-title">
+        <h2 id="report-title">Importación completada</h2>
+        <p>Se han guardado <strong>{{ r.imported }} de {{ r.total }}</strong> registros. Ya puedes verlos en «Vulnerabilidades» y en el dashboard.</p>
+      </section>
     }
   }
 }
