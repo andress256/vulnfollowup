@@ -1,29 +1,60 @@
-<h1>Dashboard</h1>
-<div class="form-error" role="alert" aria-live="assertive">{{ error() }}</div>
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <p>Resumen de las vulnerabilidades registradas por severidad y por estado.</p>
+</div>
+
+<div class="alert alert-error" role="alert" aria-live="assertive">{{ error() }}</div>
 
 @if (summary(); as s) {
-  <p class="total">Total vulnerabilities: <strong>{{ s.total }}</strong></p>
+  <div class="kpis">
+    <div class="card kpi">
+      <span class="kpi-label">Total</span>
+      <span class="kpi-value">{{ s.total }}</span>
+      <span class="kpi-note">vulnerabilidades registradas</span>
+    </div>
+    <div class="card kpi kpi-danger">
+      <span class="kpi-label">Críticas y altas</span>
+      <span class="kpi-value">{{ serious() }}</span>
+      <span class="kpi-note">CVSS de 7,0 o más</span>
+    </div>
+    <div class="card kpi kpi-warning">
+      <span class="kpi-label">Sin resolver</span>
+      <span class="kpi-value">{{ unresolved() }}</span>
+      <span class="kpi-note">abiertas o pendientes de remediación</span>
+    </div>
+  </div>
 
   <div class="panels">
-    <section>
-      <h2>By severity</h2>
-      @for (item of s.bySeverity | keyvalue: noSort; track item.key) {
+    <section class="card" aria-labelledby="by-severity">
+      <h2 id="by-severity">Por severidad</h2>
+      @for (b of severityBars(); track b.key) {
         <div class="row">
-          <span class="label">{{ item.key | label }}</span>
-          <span class="bar"><span class="fill" [class]="'fill sev-' + item.key.toLowerCase()" [style.width]="width(item.value)"></span></span>
-          <span class="count">{{ item.value }}</span>
+          <span class="label"><span [class]="'dot sev-' + b.key.toLowerCase()"></span>{{ b.key | label }}</span>
+          <span class="bar" role="img" [attr.aria-label]="(b.key | label) + ': ' + b.value + ' (' + b.percent + '%)'">
+            <span [class]="'fill sev-' + b.key.toLowerCase()" [style.width.%]="b.percent"></span>
+          </span>
+          <span class="count">{{ b.value }}</span>
+          <span class="percent">{{ b.percent }}%</span>
         </div>
       }
     </section>
-    <section>
-      <h2>By status</h2>
-      @for (item of s.byStatus | keyvalue: noSort; track item.key) {
+
+    <section class="card" aria-labelledby="by-status">
+      <h2 id="by-status">Por estado</h2>
+      @for (b of statusBars(); track b.key) {
         <div class="row">
-          <span class="label">{{ item.key | label }}</span>
-          <span class="bar"><span class="fill status" [style.width]="width(item.value)"></span></span>
-          <span class="count">{{ item.value }}</span>
+          <span class="label"><span [class]="'dot st-' + b.key.toLowerCase()"></span>{{ b.key | label }}</span>
+          <span class="bar" role="img" [attr.aria-label]="(b.key | label) + ': ' + b.value + ' (' + b.percent + '%)'">
+            <span [class]="'fill st-' + b.key.toLowerCase()" [style.width.%]="b.percent"></span>
+          </span>
+          <span class="count">{{ b.value }}</span>
+          <span class="percent">{{ b.percent }}%</span>
         </div>
       }
     </section>
   </div>
+
+  @if (s.total === 0) {
+    <p class="muted empty">Todavía no hay vulnerabilidades. Un administrador puede cargarlas desde «Importar».</p>
+  }
 }
