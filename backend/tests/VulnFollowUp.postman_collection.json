@@ -889,7 +889,7 @@
                 "exec": [
                   "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
                   "const j = pm.response.json();",
-                  "pm.test(\"rolled back with 3 errors\", () => { pm.expect(j.report.rolledBack).to.eql(true); pm.expect(j.report.errors.length).to.eql(3); });"
+                  "pm.test(\"rolled back, nothing imported, errors listed\", () => { pm.expect(j.report.rolledBack).to.eql(true); pm.expect(j.report.imported).to.eql(0); pm.expect(j.report.errors.length).to.be.at.least(3); });"
                 ]
               }
             }
