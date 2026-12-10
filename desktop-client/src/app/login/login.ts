@@ -37,8 +37,8 @@ export class Login {
         this.loading.set(false);
         this.error.set(
           err.status === 401
-            ? 'Invalid username or password.'
-            : 'Could not reach the server. Is the backend running on port 8080?'
+            ? 'El usuario o la contraseña no son correctos.'
+            : 'No se puede conectar con el servidor. Comprueba que el backend está arrancado en https://localhost:8080 y que has aceptado su certificado.'
         );
       },
     });
