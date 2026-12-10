@@ -52,6 +52,8 @@ nav a.active { color: #fff; background: var(--color-primary); }
 }
 .session .btn { padding: 0.35rem 0.8rem; font-size: 0.9rem; }
 
+.theme-floating { position: fixed; top: 1rem; right: 1rem; }
+
 main { max-width: 75rem; margin: 0 auto; padding: 2rem; }
 
 /* En el movil la barra se coloca en varias lineas */

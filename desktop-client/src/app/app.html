@@ -17,9 +17,17 @@
     <!-- Quien eres, tu rol y el boton para salir -->
     <div class="session">
       <span class="user">{{ auth.username() }} <span class="role">{{ auth.role() | label }}</span></span>
+      <button type="button" class="btn btn-ghost" (click)="theme.toggle()">
+        {{ theme.dark() ? '☀️ Modo claro' : '🌙 Modo oscuro' }}
+      </button>
       <button type="button" class="btn btn-ghost" (click)="logout()">Cerrar sesión</button>
     </div>
   </header>
+} @else {
+  <!-- En el login no hay barra, asi que el boton va en la esquina -->
+  <button type="button" class="btn btn-secondary theme-floating" (click)="theme.toggle()">
+    {{ theme.dark() ? '☀️ Modo claro' : '🌙 Modo oscuro' }}
+  </button>
 }
 <!-- Aqui se carga la pantalla que toque segun la ruta -->
 <main>

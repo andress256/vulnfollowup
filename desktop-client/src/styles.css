@@ -14,6 +14,17 @@
   --color-danger-bg: #fdecea;
   --color-success: #1d7a3a;
   --color-success-bg: #e7f6ec;
+  --color-danger-border: #f5c2bd;
+  --color-success-border: #b7e3c4;
+  --color-input: #ffffff;
+  --color-hover: #f0f2f6;
+  --color-code: #eef1f6;
+  --color-table-head: #f0f3f8;
+  --color-row-alt: #f8f9fc;
+  --color-row-hover: #eef3ff;
+  --color-row-border: #eef0f4;
+  --color-row-error: #fdf6f5;
+  --color-track: #edf0f5;
 
   /* un color para cada severidad, de gris (ninguna) a rojo (critica) */
   --sev-none: #8a94a6;
@@ -25,6 +36,34 @@
   --radius: 10px;
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
   --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Modo oscuro: los mismos nombres con otros colores. Se activa con el boton de la barra */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0f1420;
+  --color-surface: #19202f;
+  --color-border: #2e3850;
+  --color-text: #e6eaf2;
+  --color-muted: #9aa5ba;
+  --color-primary: #3b6ae8;
+  --color-primary-dark: #2c55c4;
+  --color-nav: #0a0e18;
+  --color-danger: #ff8a80;
+  --color-danger-bg: #3a1c1e;
+  --color-success: #6fd391;
+  --color-success-bg: #14301f;
+  --color-danger-border: #6b2f31;
+  --color-success-border: #285c3a;
+  --color-input: #121827;
+  --color-hover: #252e42;
+  --color-code: #252e42;
+  --color-table-head: #212a3d;
+  --color-row-alt: #1d2536;
+  --color-row-hover: #26324c;
+  --color-row-border: #2a3349;
+  --color-row-error: #251c27;
+  --color-track: #2a3349;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -41,7 +80,7 @@ body {
 h1 { font-size: 1.6rem; margin: 0 0 0.25rem; font-weight: 650; }
 h2 { font-size: 1.1rem; margin: 0 0 1rem; font-weight: 600; }
 p { margin: 0 0 1rem; }
-code { background: #eef1f6; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+code { background: var(--color-code); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
 
 :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 
@@ -66,7 +105,7 @@ input[type="text"], input[type="password"], select {
   padding: 0.5rem 0.7rem;
   border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--color-input);
   color: var(--color-text);
   min-height: 2.4rem;
 }
@@ -90,16 +129,16 @@ input[aria-invalid="true"] { border-color: var(--color-danger); }
 }
 .btn:hover:not(:disabled) { background: var(--color-primary-dark); }
 .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.btn-secondary { background: #fff; color: var(--color-text); border-color: var(--color-border); }
-.btn-secondary:hover:not(:disabled) { background: #f0f2f6; }
+.btn-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+.btn-secondary:hover:not(:disabled) { background: var(--color-hover); }
 .btn-ghost { background: transparent; color: inherit; border-color: rgba(255, 255, 255, 0.35); }
 .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
 
 /* Mensajes de error y de exito. Si no hay texto no se ven */
 .alert { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: 500; }
 .alert:empty { display: none; }
-.alert-error { background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid #f5c2bd; }
-.alert-success { background: var(--color-success-bg); color: var(--color-success); border: 1px solid #b7e3c4; }
+.alert-error { background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid var(--color-danger-border); }
+.alert-success { background: var(--color-success-bg); color: var(--color-success); border: 1px solid var(--color-success-border); }
 .muted { color: var(--color-muted); }
 
 /* Etiquetas de severidad, salen con el mismo color en la tabla y en el dashboard */
