@@ -13,7 +13,7 @@ It is a defensive management tool: it never scans networks or exploits anything.
 ## Architecture
 
 ```
-Angular client (desktop-client)  ──HTTPS/JSON──►  VulnFollowUp API (backend)  ──JPA──►  Database
+Angular client (desktop-client)  ──HTTPS/JSON──►  VulnFollowUp API (backend)  ──JPA + JDBC──►  Database
 Android app (android-app)        ──HTTPS/JSON──►            (Spring Boot)
 ```
 
@@ -77,6 +77,9 @@ Reproducible SQL scripts for PostgreSQL are in `database/`:
 
 The test users are created by the application at first start (BCrypt hashes), not by the SQL script.
 
+Data access uses Spring Data JPA repositories (`backend/.../repository`) and, for the dashboard
+aggregations, a DAO written with plain JDBC (`backend/.../dao/JdbcDashboardDao.java`).
+
 ## Run the tests
 
 ```powershell
@@ -84,7 +87,7 @@ cd backend
 .\mvnw.cmd test
 ```
 
-12 automated tests: CVSS validation, JSON import (valid file and file with errors with full rollback) and
+14 automated tests: CVSS validation, the JDBC DAO, JSON import (valid file and file with errors with full rollback) and
 concurrency (lost update prevention, concurrent imports).
 
 ### Postman
