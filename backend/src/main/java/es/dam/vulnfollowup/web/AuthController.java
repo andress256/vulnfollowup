@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+// Login. Es la unica ruta que se puede usar sin haber iniciado sesion
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -21,6 +22,7 @@ public class AuthController {
         this.auth = auth;
     }
 
+    // Si el usuario y la contrasena estan bien devuelve el token, si no un 401
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest req) {
         return auth.login(req.username(), req.password())

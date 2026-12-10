@@ -1,4 +1,4 @@
-/* Key figures */
+/* Las tres cajas de arriba con los numeros grandes */
 .kpis {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
@@ -12,7 +12,7 @@
 .kpi-value { font-size: 2.2rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .kpi-note { font-size: 0.85rem; color: var(--color-muted); }
 
-/* Bar charts */
+/* Graficas de barras: nombre, barra, numero y porcentaje en cada fila */
 .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1.25rem; }
 .row {
   display: grid;
@@ -28,7 +28,7 @@
 .count { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .percent { text-align: right; font-size: 0.85rem; color: var(--color-muted); font-variant-numeric: tabular-nums; }
 
-/* Status colours (severity colours come from styles.css) */
+/* Colores de los estados (los de severidad estan en styles.css) */
 .st-open { background: #1f4fd1; }
 .st-pending_remediation { background: #7a5af8; }
 .st-resolved { background: #2e9d5b; }

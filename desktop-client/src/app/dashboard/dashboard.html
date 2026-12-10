@@ -6,6 +6,7 @@
 <div class="alert alert-error" role="alert" aria-live="assertive">{{ error() }}</div>
 
 @if (summary(); as s) {
+  <!-- Las tres cifras mas importantes arriba del todo -->
   <div class="kpis">
     <div class="card kpi">
       <span class="kpi-label">Total</span>
@@ -25,6 +26,7 @@
   </div>
 
   <div class="panels">
+    <!-- Grafica de barras por severidad -->
     <section class="card" aria-labelledby="by-severity">
       <h2 id="by-severity">Por severidad</h2>
       @for (b of severityBars(); track b.key) {
@@ -39,6 +41,7 @@
       }
     </section>
 
+    <!-- Grafica de barras por estado -->
     <section class="card" aria-labelledby="by-status">
       <h2 id="by-status">Por estado</h2>
       @for (b of statusBars(); track b.key) {

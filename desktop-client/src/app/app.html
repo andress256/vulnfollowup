@@ -1,22 +1,27 @@
+<!-- La barra de arriba solo sale cuando has iniciado sesion -->
 @if (auth.isLoggedIn()) {
   <header class="topbar">
     <a class="brand" routerLink="/vulnerabilities">
       <span class="logo" aria-hidden="true">VF</span>
       VulnFollowUp
     </a>
+    <!-- routerLinkActive pinta de azul el enlace de la pagina en la que estas -->
     <nav aria-label="Menú principal">
       <a routerLink="/vulnerabilities" routerLinkActive="active" ariaCurrentWhenActive="page">Vulnerabilidades</a>
       <a routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page">Dashboard</a>
+      <!-- Importar solo lo ve el administrador -->
       @if (auth.role() === 'ADMIN') {
         <a routerLink="/import" routerLinkActive="active" ariaCurrentWhenActive="page">Importar</a>
       }
     </nav>
+    <!-- Quien eres, tu rol y el boton para salir -->
     <div class="session">
       <span class="user">{{ auth.username() }} <span class="role">{{ auth.role() | label }}</span></span>
       <button type="button" class="btn btn-ghost" (click)="logout()">Cerrar sesión</button>
     </div>
   </header>
 }
+<!-- Aqui se carga la pantalla que toque segun la ruta -->
 <main>
   <router-outlet />
 </main>

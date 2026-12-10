@@ -18,12 +18,15 @@ export class Login {
   protected readonly error = signal('');
   protected readonly loading = signal(false);
 
+  // Los dos campos son obligatorios y la contrasena tiene que tener minimo 4 letras
   protected readonly form = this.fb.nonNullable.group({
     username: ['', Validators.required],
     password: ['', [Validators.required, Validators.minLength(4)]],
   });
 
+  // Cuando le das a iniciar sesion
   submit(): void {
+    // si falta algo marcamos los campos en rojo y no enviamos nada
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -35,6 +38,7 @@ export class Login {
       next: () => this.router.navigate(['/vulnerabilities']),
       error: (err: HttpErrorResponse) => {
         this.loading.set(false);
+        // 401 quiere decir usuario o contrasena mal, cualquier otra cosa es que no llega al servidor
         this.error.set(
           err.status === 401
             ? 'El usuario o la contraseña no son correctos.'

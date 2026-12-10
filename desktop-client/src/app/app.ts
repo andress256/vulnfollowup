@@ -9,10 +9,12 @@ import { LabelPipe } from './core/labels';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
+// Componente principal, el que tiene el menu de arriba y dentro carga las pantallas
 export class App {
   protected readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
+  // Al cerrar sesion borramos la sesion y volvemos al login
   logout(): void {
     this.auth.logout();
     this.router.navigate(['/login']);

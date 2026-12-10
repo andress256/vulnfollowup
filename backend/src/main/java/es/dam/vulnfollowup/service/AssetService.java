@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-/** Business rules for assets (systems of the company). */
+// Reglas de los activos, que son los sistemas de la empresa (servidores, bases de datos, APIs...)
 @Service
 public class AssetService {
 
@@ -19,15 +19,17 @@ public class AssetService {
         this.assets = assets;
     }
 
+    // Todos los activos
     @Transactional(readOnly = true)
     public List<AssetDto> list() {
         return assets.findAll().stream().map(AssetDto::from).toList();
     }
 
+    // Dar de alta un activo nuevo
     @Transactional
     public AssetDto create(AssetRequest req) {
         return AssetDto.from(assets.save(new Asset(req.name(), req.type(), req.owner(), req.environment())));
     }
 
-    // TODO(AD): edit and deactivate an asset
+    // PENDIENTE (AD): editar un activo y poder desactivarlo
 }

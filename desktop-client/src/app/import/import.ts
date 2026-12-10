@@ -3,7 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { VulnerabilityService } from '../core/vulnerability.service';
 import { ImportJob } from '../core/models';
 
-/** One line of the error report, split so it can be shown as a table. */
+// Una linea del informe de errores separada en columnas para la tabla
 interface ErrorRow {
   position: string;
   identifier: string;
@@ -24,7 +24,8 @@ export class ImportPage {
   protected readonly error = signal('');
   private content = '';
 
-  /** The server sends lines like "#3 (VFU-0003): reason"; split them into columns. */
+  // El servidor manda los errores asi: "#3 (VFU-0003): motivo"
+  // Los partimos en posicion, identificador y motivo para ensenarlos en la tabla
   protected readonly errorRows = computed<ErrorRow[]>(() =>
     (this.job()?.report?.errors ?? []).map(line => {
       const match = /^#(\d+) \((.*?)\): (.*)$/.exec(line);
@@ -34,6 +35,7 @@ export class ImportPage {
     })
   );
 
+  // Cuando eliges un fichero lo leemos y guardamos su contenido para enviarlo luego
   protected onFile(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0];
     this.job.set(null);
@@ -49,6 +51,7 @@ export class ImportPage {
       this.error.set('Primero elige un fichero JSON.');
       return;
     }
+    // Antes de mandarlo miramos que sea un JSON bien escrito
     try {
       JSON.parse(this.content);
     } catch {
@@ -69,7 +72,8 @@ export class ImportPage {
     });
   }
 
-  // The import runs in the background on the server: ask for its state until it ends.
+  // La importacion va en segundo plano en el servidor, asi que cada medio segundo
+  // le preguntamos como va hasta que termina
   private poll(jobId: string): void {
     this.service.importStatus(jobId).subscribe({
       next: job => {

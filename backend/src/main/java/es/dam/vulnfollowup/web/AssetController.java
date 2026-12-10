@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Peticiones de los activos: ver la lista y dar de alta uno nuevo
 @RestController
 @RequestMapping("/api/assets")
 public class AssetController {
@@ -30,5 +31,5 @@ public class AssetController {
         return service.create(req);
     }
 
-    // TODO(AD): PUT to edit and PATCH to deactivate an asset
+    // PENDIENTE (AD): PUT para editar y PATCH para desactivar un activo
 }

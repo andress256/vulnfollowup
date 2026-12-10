@@ -9,7 +9,8 @@ import org.springframework.stereotype.Service;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Number of vulnerabilities per severity and per status. The counting is done by the database (DAO). */
+// Prepara los numeros del dashboard. Las cuentas las hace la base de datos (DAO),
+// aqui solo las juntamos
 @Service
 public class DashboardService {
 
@@ -20,7 +21,8 @@ public class DashboardService {
     }
 
     public DashboardSummary summary() {
-        // every value is present (0 when there are none) so clients can draw all the bars
+        // Rellenamos todo con 0 primero para que en la grafica salgan todas las barras,
+        // aunque de alguna severidad o estado no haya ninguna
         Map<Severity, Long> bySeverity = new LinkedHashMap<>();
         for (Severity s : Severity.values()) bySeverity.put(s, 0L);
         bySeverity.putAll(dashboard.countBySeverity());

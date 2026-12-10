@@ -2,6 +2,6 @@ package es.dam.vulnfollowup.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
-/** Body of POST /api/auth/login. */
+// Usuario y contrasena que se mandan al iniciar sesion
 public record LoginRequest(@NotBlank String username, @NotBlank String password) {
 }

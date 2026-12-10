@@ -11,7 +11,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
-/** Checks a username and password against the BCrypt hash and issues a token. */
+// Inicio de sesion. Comprueba el usuario y la contrasena y si estan bien le da un token.
+// Las contrasenas no se guardan tal cual, se guarda una huella (BCrypt) y comparamos con ella
 @Service
 public class AuthService {
 
@@ -27,11 +28,11 @@ public class AuthService {
         this.tokens = tokens;
     }
 
-    /** Empty when the user does not exist or the password is wrong (the caller answers 401). */
+    // Si el usuario no existe o la contrasena esta mal devuelve vacio y el controlador contesta 401
     public Optional<LoginResponse> login(String username, String password) {
         AppUser user = users.findByUsername(username).orElse(null);
         if (user == null || !encoder.matches(password, user.getPasswordHash())) {
-            log.warn("Failed login for user '{}'", username); // never log the password
+            log.warn("Failed login for user '{}'", username); // nunca escribimos la contrasena en el log
             return Optional.empty();
         }
         String token = tokens.issue(user.getUsername(), user.getRole());

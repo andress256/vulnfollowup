@@ -1,3 +1,4 @@
+/* Barra de arriba con el logo, el menu y el usuario */
 .topbar {
   display: flex;
   align-items: center;
@@ -36,7 +37,7 @@ nav a {
   font-weight: 500;
 }
 nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-/* The page you are on is highlighted */
+/* El enlace de la pagina en la que estas sale en azul */
 nav a.active { color: #fff; background: var(--color-primary); }
 
 .session { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
@@ -53,6 +54,7 @@ nav a.active { color: #fff; background: var(--color-primary); }
 
 main { max-width: 75rem; margin: 0 auto; padding: 2rem; }
 
+/* En el movil la barra se coloca en varias lineas */
 @media (max-width: 640px) {
   .topbar { padding: 0.6rem 1rem; }
   .session { margin-left: 0; width: 100%; justify-content: space-between; }

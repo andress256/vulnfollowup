@@ -3,6 +3,7 @@
   <p>Carga muchas vulnerabilidades de una vez desde un fichero JSON (por ejemplo <code>data/vulnerabilities.json</code>).</p>
 </div>
 
+<!-- Explicacion de como funciona y el boton para elegir el fichero -->
 <div class="card upload">
   <ol class="steps">
     <li>Elige el fichero JSON.</li>
@@ -23,6 +24,7 @@
 <div class="alert alert-error" role="alert" aria-live="assertive">{{ error() }}</div>
 <div class="visually-hidden" aria-live="polite">@if (running()) { Importando en segundo plano... }</div>
 
+<!-- Mientras el servidor importa sale una ruedita dando vueltas -->
 @if (running()) {
   <div class="card progress">
     <span class="spinner" aria-hidden="true"></span>
@@ -35,6 +37,7 @@
     <div class="alert alert-error">La importación no ha podido terminar: {{ j.error }}</div>
   }
   @if (j.report; as r) {
+    <!-- Si algo estaba mal no se guarda nada y ensenamos los errores en una tabla -->
     @if (r.rolledBack) {
       <section class="card report report-bad" aria-labelledby="report-title">
         <h2 id="report-title">No se ha guardado nada</h2>

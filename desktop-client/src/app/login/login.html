@@ -1,3 +1,4 @@
+<!-- Pantalla de inicio de sesion, centrada en medio de la pagina -->
 <div class="login-page">
   <div class="card login-card">
     <div class="login-brand">
@@ -8,6 +9,7 @@
       </div>
     </div>
 
+    <!-- Formulario con usuario y contrasena. Los errores salen debajo de cada campo -->
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="login-form">
       <div class="field">
         <label for="username">Usuario</label>
@@ -35,6 +37,7 @@
         </div>
       </div>
 
+      <!-- Aqui sale el error si el usuario esta mal o si no hay conexion con el servidor -->
       <div class="alert alert-error" role="alert" aria-live="assertive">{{ error() }}</div>
 
       <button type="submit" class="btn" [disabled]="loading()">

@@ -1,4 +1,6 @@
-/* Common look for every screen: colours, type, buttons, cards, forms and badges. */
+/* Estilos comunes de toda la app. Los pusimos aqui para que todas las pantallas
+   tengan los mismos colores, letra y botones y no haya que repetirlo en cada una */
+/* Colores de la app. Si queremos cambiar uno solo hay que tocarlo aqui */
 :root {
   --color-bg: #f4f6fa;
   --color-surface: #ffffff;
@@ -13,6 +15,7 @@
   --color-success: #1d7a3a;
   --color-success-bg: #e7f6ec;
 
+  /* un color para cada severidad, de gris (ninguna) a rojo (critica) */
   --sev-none: #8a94a6;
   --sev-low: #2e9d5b;
   --sev-medium: #b88a00;
@@ -42,11 +45,11 @@ code { background: #eef1f6; padding: 0.1rem 0.35rem; border-radius: 4px; font-si
 
 :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 
-/* Page title with a short description under it */
+/* Titulo de cada pagina con una frase debajo explicando que es */
 .page-header { margin-bottom: 1.5rem; }
 .page-header p { color: var(--color-muted); margin: 0; }
 
-/* White box that groups related content */
+/* Caja blanca para agrupar cosas (filtros, tablas, graficas...) */
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -55,7 +58,7 @@ code { background: #eef1f6; padding: 0.1rem 0.35rem; border-radius: 4px; font-si
   padding: 1.25rem 1.5rem;
 }
 
-/* Forms */
+/* Campos de los formularios */
 .field { display: flex; flex-direction: column; gap: 0.3rem; }
 label { font-size: 0.85rem; font-weight: 600; color: var(--color-muted); }
 input, select, button { font: inherit; }
@@ -70,7 +73,7 @@ input[type="text"], input[type="password"], select {
 input[aria-invalid="true"] { border-color: var(--color-danger); }
 .field-error { color: var(--color-danger); font-size: 0.85rem; min-height: 1.2em; }
 
-/* Buttons */
+/* Botones. El normal es azul, el secundario blanco y el ghost es el de cerrar sesion */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -92,14 +95,14 @@ input[aria-invalid="true"] { border-color: var(--color-danger); }
 .btn-ghost { background: transparent; color: inherit; border-color: rgba(255, 255, 255, 0.35); }
 .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
 
-/* Messages */
+/* Mensajes de error y de exito. Si no hay texto no se ven */
 .alert { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: 500; }
 .alert:empty { display: none; }
 .alert-error { background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid #f5c2bd; }
 .alert-success { background: var(--color-success-bg); color: var(--color-success); border: 1px solid #b7e3c4; }
 .muted { color: var(--color-muted); }
 
-/* Severity badges (same colours in the table and the dashboard) */
+/* Etiquetas de severidad, salen con el mismo color en la tabla y en el dashboard */
 .badge {
   display: inline-block;
   padding: 0.15rem 0.6rem;
@@ -115,6 +118,7 @@ input[aria-invalid="true"] { border-color: var(--color-danger); }
 .sev-high { background: var(--sev-high); }
 .sev-critical { background: var(--sev-critical); }
 
+/* Texto que no se ve pero que si lee un lector de pantalla (accesibilidad) */
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;

@@ -1,4 +1,4 @@
-/* Login centred on the screen, inside a card */
+/* Login centrado en la pantalla dentro de una tarjeta blanca */
 .login-page {
   min-height: calc(100vh - 10rem);
   display: grid;
@@ -8,6 +8,7 @@
 .login-brand { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.75rem; }
 .login-brand h1 { font-size: 1.4rem; margin: 0; }
 .login-brand p { margin: 0; font-size: 0.9rem; }
+/* Cuadrado azul con las letras VF, hace de logo */
 .logo {
   display: grid;
   place-items: center;

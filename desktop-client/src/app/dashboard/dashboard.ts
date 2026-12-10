@@ -3,7 +3,7 @@ import { VulnerabilityService } from '../core/vulnerability.service';
 import { Severity, Status, Summary } from '../core/models';
 import { LabelPipe } from '../core/labels';
 
-/** One bar of a chart: code (for the label and colour), count and share of the total. */
+// Cada barra de la grafica: que es, cuantas hay y que porcentaje del total son
 interface Bar {
   key: string;
   value: number;
@@ -21,14 +21,14 @@ export class Dashboard {
   protected readonly summary = signal<Summary | null>(null);
   protected readonly error = signal('');
 
-  // Most serious first, and statuses in the order of the remediation process
+  // Ponemos primero lo mas grave, y los estados en el orden en que se van arreglando
   private readonly severityOrder: Severity[] = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'NONE'];
   private readonly statusOrder: Status[] = ['OPEN', 'PENDING_REMEDIATION', 'RESOLVED', 'CLOSED'];
 
   protected readonly severityBars = computed(() => this.bars(this.severityOrder, this.summary()?.bySeverity));
   protected readonly statusBars = computed(() => this.bars(this.statusOrder, this.summary()?.byStatus));
 
-  // Key figures shown at the top (same data, just highlighted)
+  // Las cifras de arriba. No pedimos nada nuevo al servidor, solo sumamos lo que ya nos manda
   protected readonly serious = computed(() => {
     const s = this.summary();
     return s ? s.bySeverity.CRITICAL + s.bySeverity.HIGH : 0;
@@ -38,6 +38,7 @@ export class Dashboard {
     return s ? s.byStatus.OPEN + s.byStatus.PENDING_REMEDIATION : 0;
   });
 
+  // Al entrar pedimos el resumen al servidor
   constructor() {
     this.service.summary().subscribe({
       next: s => this.summary.set(s),
@@ -45,6 +46,7 @@ export class Dashboard {
     });
   }
 
+  // Monta las barras en el orden que queremos y calcula el porcentaje de cada una
   private bars(order: string[], counts: Record<string, number> | undefined): Bar[] {
     const total = this.summary()?.total || 0;
     return order.map(key => {
