@@ -1,8 +1,8 @@
 package es.dam.vulnfollowup.web;
 
+import es.dam.vulnfollowup.dao.DashboardDao;
 import es.dam.vulnfollowup.model.RemediationStatus;
 import es.dam.vulnfollowup.model.Severity;
-import es.dam.vulnfollowup.repository.VulnerabilityRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,10 +18,10 @@ public class DashboardController {
     public record Summary(long total, Map<Severity, Long> bySeverity, Map<RemediationStatus, Long> byStatus) {
     }
 
-    private final VulnerabilityRepository vulnerabilities;
+    private final DashboardDao dashboard;
 
-    public DashboardController(VulnerabilityRepository vulnerabilities) {
-        this.vulnerabilities = vulnerabilities;
+    public DashboardController(DashboardDao dashboard) {
+        this.dashboard = dashboard;
     }
 
     @GetMapping("/summary")
@@ -29,11 +29,11 @@ public class DashboardController {
         // every value is present (0 when there are none) so clients can draw all the bars
         Map<Severity, Long> bySeverity = new LinkedHashMap<>();
         for (Severity s : Severity.values()) bySeverity.put(s, 0L);
-        vulnerabilities.countBySeverity().forEach(r -> bySeverity.put((Severity) r[0], (Long) r[1]));
+        bySeverity.putAll(dashboard.countBySeverity());
 
         Map<RemediationStatus, Long> byStatus = new LinkedHashMap<>();
         for (RemediationStatus s : RemediationStatus.values()) byStatus.put(s, 0L);
-        vulnerabilities.countByStatus().forEach(r -> byStatus.put((RemediationStatus) r[0], (Long) r[1]));
+        byStatus.putAll(dashboard.countByStatus());
 
         long total = bySeverity.values().stream().mapToLong(Long::longValue).sum();
         return new Summary(total, bySeverity, byStatus);
