@@ -80,6 +80,9 @@ The test users are created by the application at first start (BCrypt hashes), no
 Data access uses Spring Data JPA repositories (`backend/.../repository`) and, for the dashboard
 aggregations, a DAO written with plain JDBC (`backend/.../dao/JdbcDashboardDao.java`).
 
+The backend is layered: controllers (`web/`) only handle HTTP, business rules live in services (`service/`)
+and the API answers with DTOs (`dto/`), never with JPA entities.
+
 ## Run the tests
 
 ```powershell

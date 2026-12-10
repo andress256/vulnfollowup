@@ -1,10 +1,9 @@
 package es.dam.vulnfollowup.web;
 
-import es.dam.vulnfollowup.model.Asset;
-import es.dam.vulnfollowup.repository.AssetRepository;
+import es.dam.vulnfollowup.dto.AssetDto;
+import es.dam.vulnfollowup.dto.AssetRequest;
+import es.dam.vulnfollowup.service.AssetService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,25 +13,21 @@ import java.util.List;
 @RequestMapping("/api/assets")
 public class AssetController {
 
-    public record AssetRequest(@NotBlank @Size(max = 120) String name, @NotBlank @Size(max = 50) String type,
-                               @NotBlank @Size(max = 80) String owner, @NotBlank @Size(max = 30) String environment) {
-    }
+    private final AssetService service;
 
-    private final AssetRepository assets;
-
-    public AssetController(AssetRepository assets) {
-        this.assets = assets;
+    public AssetController(AssetService service) {
+        this.service = service;
     }
 
     @GetMapping
-    public List<Asset> list() {
-        return assets.findAll();
+    public List<AssetDto> list() {
+        return service.list();
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Asset create(@Valid @RequestBody AssetRequest req) {
-        return assets.save(new Asset(req.name(), req.type(), req.owner(), req.environment()));
+    public AssetDto create(@Valid @RequestBody AssetRequest req) {
+        return service.create(req);
     }
 
     // TODO(AD): PUT to edit and PATCH to deactivate an asset
