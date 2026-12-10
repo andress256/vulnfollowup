@@ -2,10 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { KeyValuePipe } from '@angular/common';
 import { VulnerabilityService } from '../core/vulnerability.service';
 import { Summary } from '../core/models';
+import { LabelPipe } from '../core/labels';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [KeyValuePipe],
+  imports: [KeyValuePipe, LabelPipe],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

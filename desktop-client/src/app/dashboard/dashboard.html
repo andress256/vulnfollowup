@@ -9,7 +9,7 @@
       <h2>By severity</h2>
       @for (item of s.bySeverity | keyvalue: noSort; track item.key) {
         <div class="row">
-          <span class="label">{{ item.key }}</span>
+          <span class="label">{{ item.key | label }}</span>
           <span class="bar"><span class="fill" [class]="'fill sev-' + item.key.toLowerCase()" [style.width]="width(item.value)"></span></span>
           <span class="count">{{ item.value }}</span>
         </div>
@@ -19,7 +19,7 @@
       <h2>By status</h2>
       @for (item of s.byStatus | keyvalue: noSort; track item.key) {
         <div class="row">
-          <span class="label">{{ item.key }}</span>
+          <span class="label">{{ item.key | label }}</span>
           <span class="bar"><span class="fill status" [style.width]="width(item.value)"></span></span>
           <span class="count">{{ item.value }}</span>
         </div>

@@ -12,7 +12,7 @@
       }
     </nav>
     <div class="session">
-      <span class="user">{{ auth.username() }} <span class="role">{{ auth.role() }}</span></span>
+      <span class="user">{{ auth.username() }} <span class="role">{{ auth.role() | label }}</span></span>
       <button type="button" class="btn btn-ghost" (click)="logout()">Cerrar sesión</button>
     </div>
   </header>
