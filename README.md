@@ -130,7 +130,8 @@ See [docs/api/README.md](docs/api/README.md).
 ## UI/UX Design & Prototypes
 
 Static wireframes of the main mobile screens (login, list with filters, detail) are in [docs/ui](docs/ui).
-Figma prototype: *link pending (to be added before the final delivery)*.
+Figma prototype (public, view-only): https://www.figma.com/design/lvt04Ym4x4SiJHGqEV8287/VulnFollowUp---Wireframes
+It links the three screens in order: Login → List → Detail.
 
 ## Roadmap
 
